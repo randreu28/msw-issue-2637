@@ -1,8 +1,9 @@
 import { StartClient } from "@tanstack/react-start/client";
 import { StrictMode } from "react";
 import { hydrateRoot } from "react-dom/client";
+import { setupBrowserMocks } from "@/mocks";
 
-console.log("Client entry");
+await setupBrowserMocks();
 
 hydrateRoot(
 	document,
@@ -10,4 +11,3 @@ hydrateRoot(
 		<StartClient />
 	</StrictMode>,
 );
-

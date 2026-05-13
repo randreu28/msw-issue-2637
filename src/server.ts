@@ -1,6 +1,7 @@
 import handler, { createServerEntry } from "@tanstack/react-start/server-entry";
+import { setupSsrMocks } from "@/mocks/index.ts";
 
-console.log("Server entry");
+await setupSsrMocks();
 
 export default createServerEntry({
 	async fetch(request, opts) {

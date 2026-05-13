@@ -9,7 +9,7 @@
 	"compatibility_flags": [
 		"nodejs_compat"
 	],
-	"main": "src/serverEntry.ts",
+	"main": "src/server.ts",
 	"observability": {
 		"enabled": true
 	},

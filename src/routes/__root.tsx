@@ -25,6 +25,7 @@ export const Route = createRootRoute({
 			},
 		],
 	}),
+	notFoundComponent: () => <div>Not found</div>,
 	shellComponent: RootDocument,
 });
 

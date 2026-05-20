@@ -1,38 +1,38 @@
 # Introduction
 
-This is a reporduction of the issue https://github.com/mswjs/msw/issues/2637
-
+This is a reproduction of the issue https://github.com/mswjs/msw/issues/2637
 
 ```bash
 pnpm install
-cp .env.example .env
 pnpm dev
 ```
 
 ## Relevant files
 
-Mock setup and handlers
-- [src/mocks/index.ts](src/mocks/index.ts) - Mock setup and handlers
-- [src/mocks/handlers.ts](src/mocks/handlers.ts) - Mock handlers
-
-Server and client entry points
-- [src/server.ts](src/server.ts) - Server entry point
-- [src/client.tsx](src/client.tsx) - Client entry point
+`@msw/playwright` integration
+- [tests/playwright.setup.ts](tests/playwright.setup.ts) — Playwright fixture with `network.use()` per test
+- [tests/msw-playwright.test.ts](tests/msw-playwright.test.ts) — E2E tests demonstrating what works today
 
 Routes
-- [src/routes/index.tsx](src/routes/index.tsx) - Home page
-- [src/routes/$id.tsx](src/routes/$id.tsx) - Post page
+- [src/routes/index.tsx](src/routes/index.tsx) — Home page (SSR loader)
+- [src/routes/no-ssr.tsx](src/routes/no-ssr.tsx) — Client-side fetch demo
+- [src/routes/$id.tsx](src/routes/$id.tsx) — Post page (SSR loader)
 
-## Current issues
+## Running tests
 
-- The server mocking implementation requieres a hacky workaround using a pollyfill (see [src/mocks/index.ts](src/mocks/index.ts))
-- The 'mocking' is completly separated from the actual tests. You cannot
-define the mocks per tests, you just have a global testing environment, which may or may not work with your specific test case.
+```bash
+pnpm exec playwright install
+pnpm test:chrome # Only chromium browsers
+```
+
+One tests runs, and the other doesnt, the onyl difference is that one uses SSR and the other doesn't.
+This occurs becuase the mocks are scoped to the browser context.
+
+Still pending to figure out how to mock the server-side fetch.
 
 ## Related documentation
 
-- [Browser integration](https://mswjs.io/docs/integrations/browser)
-- [Server integration](https://github.com/mswjs/cloudflare/blob/main/README.md)
-- [Playwright network mocking](https://playwright.dev/docs/network#missing-network-events-and-service-workers)
-
-> Playwright seems to have a native way of mocking network calls, but they only work in the browser, not in the server. This is different from the MSW approach.
+- [`@msw/playwright`](https://github.com/mswjs/playwright)
+- [`@msw/cloudflare`](https://github.com/mswjs/cloudflare)
+- [Next.js RSC testing demo (`setupRemoteServer`)](https://github.com/kettanaito/nextjs-rsc-testing)
+- [Playwright network mocking](https://playwright.dev/docs/network)

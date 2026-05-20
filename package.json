@@ -15,8 +15,8 @@
     "deploy": "pnpm run build && wrangler deploy",
     "cf-typegen": "wrangler types",
     "test": "playwright test",
-		"test:chrome": "playwright test --project=chrome --project=mobile.chrome",
-		"test:ui": "playwright test --ui"
+    "test:chrome": "playwright test --project=chrome --project=mobile.chrome",
+    "test:ui": "playwright test --ui"
   },
   "dependencies": {
     "@cloudflare/vite-plugin": "^1.26.0",
@@ -27,7 +27,6 @@
     "@tanstack/react-router-ssr-query": "latest",
     "@tanstack/react-start": "latest",
     "@tanstack/router-plugin": "^1.132.0",
-    "@msw/cloudflare": "https://pkg.pr.new/mswjs/cloudflare/@msw/cloudflare@beta",
     "lucide-react": "^0.545.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
@@ -35,6 +34,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.4.5",
+    "@msw/playwright": "^0.6.7",
     "@playwright/test": "^1.59.1",
     "@tailwindcss/typography": "^0.5.16",
     "@tanstack/devtools-vite": "latest",
@@ -55,11 +55,6 @@
     "onlyBuiltDependencies": [
       "esbuild",
       "lightningcss"
-    ]
-  },
-  "msw": {
-    "workerDirectory": [
-      "public"
     ]
   }
 }
